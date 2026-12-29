@@ -9,6 +9,28 @@ export const MCP_URL = `${SITE}/api/mcp`;
 /** The template companies copy to get a library of their own. */
 export const LIBRARY_REPO_URL = "https://github.com/shifulaboratories/design-library";
 
+/** Where a company can put its library online. Each link makes the copy and the website in one go. Referral links go here. */
+export const LIBRARY_HOSTS = [
+  {
+    name: "Cloudflare",
+    url: `https://deploy.workers.cloudflare.com/?url=${LIBRARY_REPO_URL}`,
+    fit: "The one we’d pick. The free plan is enough.",
+    login: "Has a login you can turn on, free for up to 50 people.",
+  },
+  {
+    name: "Vercel",
+    url: `https://vercel.com/new/clone?repository-url=${encodeURIComponent(LIBRARY_REPO_URL)}&project-name=design-library&repository-name=design-library`,
+    fit: "Good if your team is already there. The free plan is for personal projects only.",
+    login: "Has a login for the people in your Vercel team.",
+  },
+  {
+    name: "Netlify",
+    url: `https://app.netlify.com/start/deploy?repository=${LIBRARY_REPO_URL}`,
+    fit: "Good if your other sites are there.",
+    login: "Can be made private. On the free plan, only the owner can then open it.",
+  },
+];
+
 export const registryUrl = (name: string) => `${SITE}/r/${name}.json`;
 
 /** One shadcn command that installs every item named. */
